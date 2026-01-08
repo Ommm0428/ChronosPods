@@ -1,0 +1,79 @@
+{
+  "schema_version": "0.1",
+  "receipt": {
+    "receipt_id": "bytes32",
+    "work_id": "string",
+    "pt_id": "string",
+    "anchor": {
+      "anchor_id": "string",
+      "t_low": "int64",
+      "t_high": "int64",
+      "provider": "string",
+      "proof": "bytes"
+    },
+    "binding": {
+      "event_hash": "bytes32",
+      "prev_hash": "bytes32",
+      "session_id": "string",
+      "step_id": "string",
+      "artifact_hash": "bytes32",
+      "pipeline_run_id": "string",
+      "config_hash": "bytes32"
+    },
+    "trace": {
+      "trace_hash": "bytes32",
+      "trace_hint": "string"
+    },
+    "nonce": "bytes32",
+    "receipt_hash": "bytes32"
+  },
+
+  "binding_policy": {
+    "global": {
+      "MUST_BIND": ["pt_id", "anchor.anchor_id", "binding.event_hash"],
+      "SHOULD_BIND": ["work_id"],
+      "FORBID_BIND": []
+    },
+    "adapters": {
+      "A_AUDIT_LOG": {
+        "MUST_BIND": ["binding.event_hash"],
+        "SHOULD_BIND": [],
+        "FORBID_BIND": ["binding.session_id", "binding.step_id", "binding.artifact_hash", "binding.pipeline_run_id", "binding.config_hash"]
+      },
+      "B_ANTI_REPLAY": {
+        "MUST_BIND": ["binding.session_id", "binding.step_id", "binding.prev_hash"],
+        "SHOULD_BIND": [],
+        "FORBID_BIND": ["binding.artifact_hash", "binding.pipeline_run_id", "binding.config_hash"]
+      },
+      "C_RELEASE_GATE": {
+        "MUST_BIND": ["binding.artifact_hash", "binding.pipeline_run_id", "binding.config_hash"],
+        "SHOULD_BIND": [],
+        "FORBID_BIND": ["binding.session_id", "binding.step_id"]
+      }
+    }
+  },
+
+  "receipt_hash_rule": {
+    "domain_sep": "CHRONOS-POD-RECEIPT-V0.1",
+    "hash_inputs_order": [
+      "domain_sep",
+      "work_id",
+      "pt_id",
+      "anchor.anchor_id",
+      "anchor.t_low",
+      "anchor.t_high",
+      "anchor.provider",
+      "H(anchor.proof)",
+      "binding.event_hash",
+      "binding.prev_hash",
+      "binding.session_id",
+      "binding.step_id",
+      "binding.artifact_hash",
+      "binding.pipeline_run_id",
+      "binding.config_hash",
+      "trace.trace_hash",
+      "nonce"
+    ],
+    "hash_function": "SHA256"
+  }
+}

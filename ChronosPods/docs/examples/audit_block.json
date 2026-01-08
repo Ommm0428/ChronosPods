@@ -1,0 +1,89 @@
+{
+  "header": {
+    "pt_id": "PT_V0",
+    "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "solar_anchor": {
+      "anchor_id": "ANCHOR_DEMO_001",
+      "t_low": 1767555493,
+      "t_high": 1767555498,
+      "provider": "DEMO",
+      "proof": "deadbeef"
+    },
+    "pod_commitment": "8efe978b3cbb034d65c064ba0c02384b9883dc1ff2df568145dc00d8211c4740",
+    "pod_params": {
+      "work_id": "W_AUDIT_V0",
+      "receipt_count": 3,
+      "sample_k": 0,
+      "bind_anchor": true,
+      "bind_prev": true
+    }
+  },
+  "receipts": [
+    {
+      "work_id": "W_AUDIT_V0",
+      "pt_id": "PT_V0",
+      "anchor": {
+        "anchor_id": "ANCHOR_DEMO_001",
+        "t_low": 1767555493,
+        "t_high": 1767555498,
+        "provider": "DEMO",
+        "proof": "deadbeef"
+      },
+      "binding": {
+        "event_hash": "c904794208943c636186f5cc3639f18c4d243ff365ff274ea1458d9106cd4fb4",
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "session_id": "",
+        "step_id": "1",
+        "artifact_hash": "",
+        "pipeline_run_id": "",
+        "config_hash": ""
+      },
+      "receipt_hash": "56c765abb9a6811e602823ffdd45e09fd5434fd4f9ac2416ae39101fded16ff2",
+      "merkle_proof": []
+    },
+    {
+      "work_id": "W_AUDIT_V0",
+      "pt_id": "PT_V0",
+      "anchor": {
+        "anchor_id": "ANCHOR_DEMO_001",
+        "t_low": 1767555493,
+        "t_high": 1767555498,
+        "provider": "DEMO",
+        "proof": "deadbeef"
+      },
+      "binding": {
+        "event_hash": "0965c7f3170b79f8f701f29e66356cb61b3612449c4441ba1f6a54107056ac4b",
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "session_id": "",
+        "step_id": "2",
+        "artifact_hash": "",
+        "pipeline_run_id": "",
+        "config_hash": ""
+      },
+      "receipt_hash": "8765079c712bd3ed55b702d6318ed2807e5bf35cfb02b49e86a354233a627838",
+      "merkle_proof": []
+    },
+    {
+      "work_id": "W_AUDIT_V0",
+      "pt_id": "PT_V0",
+      "anchor": {
+        "anchor_id": "ANCHOR_DEMO_001",
+        "t_low": 1767555493,
+        "t_high": 1767555498,
+        "provider": "DEMO",
+        "proof": "deadbeef"
+      },
+      "binding": {
+        "event_hash": "54bd7d99ef8465a30ba2521c35fb88ec54145295f7547f8544033f99bfa34902",
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "session_id": "",
+        "step_id": "3",
+        "artifact_hash": "",
+        "pipeline_run_id": "",
+        "config_hash": ""
+      },
+      "receipt_hash": "8fb057c55854515187a1b9f24ab284c97232a03d253fb22c19a9c08552c9953b",
+      "merkle_proof": []
+    }
+  ]
+}

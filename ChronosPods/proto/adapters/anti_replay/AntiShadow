@@ -1,0 +1,31 @@
+function anti_replay_step(session_id, step_id, prev_hash, step_payload, pt_id):
+  anchor = get_solar_anchor()
+  payload = canonicalize_step(step_payload)
+  event_hash = H(payload)
+
+  receipt = make_receipt(
+    work_id="W_FLOW_V0",
+    pt_id=pt_id,
+    anchor=anchor,
+    binding={
+      event_hash=event_hash,
+      prev_hash=prev_hash,          # MUST
+      session_id=session_id,        # MUST
+      step_id=step_id,              # MUST
+      artifact_hash=ZERO32,
+      pipeline_run_id="",
+      config_hash=ZERO32
+    },
+    trace={trace_hash=H(exec_trace_hint()), trace_hint="trace-lite"},
+    nonce=random32()
+  )
+
+  # commit N receipts per window, but PoC can commit per step
+  root = merkle_commit([receipt.receipt_hash])
+  header = make_header(pt_id, anchor, root, pod_params_for_B(session_id))
+
+  verdict = validate(header, sampled_receipts=[receipt])
+  if verdict != ACCEPT: return verdict
+
+  store_step({header, receipt, payload})
+  return ACCEPT

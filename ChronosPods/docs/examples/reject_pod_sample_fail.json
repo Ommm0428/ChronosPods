@@ -1,0 +1,45 @@
+{
+  "header": {
+    "pt_id": "PT_V0",
+    "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "solar_anchor": {
+      "anchor_id": "ANCHOR_DEMO_001",
+      "t_low": 1700000000,
+      "t_high": 1700000005,
+      "provider": "DEMO",
+      "proof": "deadbeef"
+    },
+    "pod_commitment": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "pod_params": {
+      "work_id": "W_AUDIT_V0",
+      "receipt_count": 1,
+      "sample_k": 1,
+      "bind_anchor": true,
+      "bind_prev": true
+    }
+  },
+  "receipts": [
+    {
+      "work_id": "W_AUDIT_V0",
+      "pt_id": "PT_V0",
+      "anchor": {
+        "anchor_id": "ANCHOR_DEMO_001",
+        "t_low": 1700000000,
+        "t_high": 1700000005,
+        "provider": "DEMO",
+        "proof": "deadbeef"
+      },
+      "binding": {
+        "event_hash": "EVENT_HASH_OK",
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "session_id": "",
+        "step_id": "",
+        "artifact_hash": "",
+        "pipeline_run_id": "",
+        "config_hash": ""
+      },
+      "receipt_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "merkle_proof": []
+    }
+  ]
+}

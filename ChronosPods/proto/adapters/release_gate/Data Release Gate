@@ -1,0 +1,38 @@
+function release_gate(artifact_bytes, pipeline_run_id, config_obj, pt_id):
+  anchor = get_solar_anchor()
+
+  artifact_hash = H(artifact_bytes)                     # model weights or bundle
+  config_payload = canonicalize_config(config_obj)      # stable serialization
+  config_hash = H(config_payload)
+
+  # event_hash is "release event" canonical form
+  release_event_payload = canonicalize_release_event(
+    artifact_hash, pipeline_run_id, config_hash
+  )
+  event_hash = H(release_event_payload)
+
+  receipt = make_receipt(
+    work_id="W_RELEASE_V0",
+    pt_id=pt_id,
+    anchor=anchor,
+    binding={
+      event_hash=event_hash,
+      prev_hash=ZERO32,
+      session_id="",
+      step_id="",
+      artifact_hash=artifact_hash,          # MUST
+      pipeline_run_id=pipeline_run_id,      # MUST
+      config_hash=config_hash               # MUST
+    },
+    trace={trace_hash=H(build_trace_summary()), trace_hint="build-proof-lite"},
+    nonce=random32()
+  )
+
+  root = merkle_commit([receipt.receipt_hash])
+  header = make_header(pt_id, anchor, root, pod_params_for_C(pipeline_run_id))
+
+  verdict = validate(header, sampled_receipts=[receipt])
+  if verdict != ACCEPT: return verdict
+
+  publish_release({header, receipt, artifact_hash, config_hash, pipeline_run_id})
+  return ACCEPT

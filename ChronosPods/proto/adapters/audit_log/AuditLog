@@ -1,0 +1,30 @@
+function audit_log_append(event, pt_id):
+  anchor = get_solar_anchor()                   # {anchor_id, [t_low,t_high], proof...}
+  payload = canonicalize_audit_event(event)     # stable serialization
+  event_hash = H(payload)
+
+  receipt = make_receipt(
+    work_id="W_AUDIT_V0",
+    pt_id=pt_id,
+    anchor=anchor,
+    binding={
+      event_hash=event_hash,
+      prev_hash=ZERO32,
+      session_id="",
+      step_id="",
+      artifact_hash=ZERO32,
+      pipeline_run_id="",
+      config_hash=ZERO32
+    },
+    trace={trace_hash=H(""), trace_hint="none"},
+    nonce=random32()
+  )
+
+  root = merkle_commit([receipt.receipt_hash])
+  header = make_header(pt_id, anchor, root, pod_params_for_A())
+
+  verdict = validate(header, sample_all_receipts=[receipt])
+  if verdict != ACCEPT: return verdict
+
+  append_to_log({header, receipt, payload})
+  return ACCEPT
